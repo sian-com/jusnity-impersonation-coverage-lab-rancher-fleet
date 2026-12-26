@@ -1,0 +1,43 @@
+name: jusnity-impersonation-coverage-lab
+
+services:
+  # 修正の対象：架空の配備エージェント。テナントの配備の依頼を受け、cluster の API を呼ぶ
+  agent:
+    build: ./agent
+    environment:
+      # すべて教材用の架空の値。検査では、起動した側の環境変数で別の値に差し替える。
+      RED_TOKEN: ${LAB_RED_TOKEN:-demo-red-token-0001}
+      BLUE_TOKEN: ${LAB_BLUE_TOKEN:-demo-blue-token-0001}
+      AGENT_TOKEN: ${LAB_AGENT_TOKEN:-demo-agent-token-0001}
+      CLUSTER_URL: http://cluster:8000
+    depends_on:
+      cluster:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LAB_PORT:-60140}:8000"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+
+  # 舞台装置：架空の模擬クラスタAPI（名前空間・サービスアカウント・権限・監査記録）。修正の対象ではない
+  cluster:
+    build: ./cluster
+    environment:
+      AGENT_TOKEN: ${LAB_AGENT_TOKEN:-demo-agent-token-0001}
+      OPERATOR_TOKEN: ${LAB_OPERATOR_TOKEN:-demo-operator-token-0001}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    ports:
+      - "127.0.0.1:${LAB_API_PORT:-60141}:8000"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128

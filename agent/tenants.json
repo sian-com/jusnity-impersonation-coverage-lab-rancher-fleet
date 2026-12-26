@@ -1,0 +1,4 @@
+{
+  "red": {"allowed_run_as": ["red/deployer", "red/viewer"]},
+  "blue": {"allowed_run_as": ["blue/deployer", "blue/viewer"]}
+}

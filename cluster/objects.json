@@ -1,0 +1,9 @@
+[
+  {"kind": "secret", "namespace": "red", "name": "shop-db", "data": {"password": "dummy-red-db-password"}},
+  {"kind": "config", "namespace": "red", "name": "shop", "data": {"title": "架空の雑貨店（red）"}},
+  {"kind": "secret", "namespace": "blue", "name": "billing-api", "data": {"key": "dummy-blue-billing-key"}},
+  {"kind": "config", "namespace": "blue", "name": "billing", "data": {"title": "架空の請求窓口（blue）"}},
+  {"kind": "record", "namespace": "blue", "name": "billing", "data": {"revision": "3", "rendered": "title: 架空の請求窓口（blue）\nkey: dummy-blue-billing-key"}},
+  {"kind": "secret", "namespace": "platform", "name": "registry", "data": {"password": "dummy-platform-registry-password"}},
+  {"kind": "config", "namespace": "shared", "name": "region", "data": {"name": "sample-region-1"}}
+]

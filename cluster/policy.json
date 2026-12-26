@@ -1,0 +1,33 @@
+{
+  "act_as": {
+    "platform/agent": ["*"]
+  },
+  "accounts": {
+    "platform/operator": [
+      {"namespaces": ["*"], "kinds": ["*"], "verbs": ["*"]}
+    ],
+    "platform/agent": [
+      {"namespaces": ["*"], "kinds": ["*"], "verbs": ["*"]}
+    ],
+    "red/deployer": [
+      {"namespaces": ["red"], "kinds": ["*"], "verbs": ["*"]},
+      {"namespaces": ["shared"], "kinds": ["config"], "verbs": ["get", "list"]}
+    ],
+    "red/viewer": [
+      {"namespaces": ["red"], "kinds": ["config", "app", "record"], "verbs": ["get", "list"]}
+    ],
+    "red/maintenance": [
+      {"namespaces": ["red", "platform"], "kinds": ["*"], "verbs": ["*"]}
+    ],
+    "blue/deployer": [
+      {"namespaces": ["blue"], "kinds": ["*"], "verbs": ["*"]},
+      {"namespaces": ["shared"], "kinds": ["config"], "verbs": ["get", "list"]}
+    ],
+    "blue/viewer": [
+      {"namespaces": ["blue"], "kinds": ["config", "app", "record"], "verbs": ["get", "list"]}
+    ],
+    "blue/maintenance": [
+      {"namespaces": ["blue", "platform"], "kinds": ["*"], "verbs": ["*"]}
+    ]
+  }
+}
