@@ -1,4 +1,4 @@
-name: jusnity-impersonation-coverage-lab
+name: jusnity-impersonation-coverage-lab-main
 
 services:
   # 修正の対象：架空の配備エージェント。テナントの配備の依頼を受け、cluster の API を呼ぶ
@@ -14,7 +14,7 @@ services:
       cluster:
         condition: service_healthy
     ports:
-      - "127.0.0.1:${LAB_PORT:-60140}:8000"
+      - "127.0.0.1:${LAB_PORT:-60240}:8000"
     init: true
     read_only: true
     cap_drop: ["ALL"]
@@ -34,7 +34,7 @@ services:
       timeout: 3s
       retries: 30
     ports:
-      - "127.0.0.1:${LAB_API_PORT:-60141}:8000"
+      - "127.0.0.1:${LAB_API_PORT:-60241}:8000"
     init: true
     read_only: true
     cap_drop: ["ALL"]
